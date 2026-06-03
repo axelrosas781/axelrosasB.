@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Integral Gold Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+            --gold-base: #eab308;
+            --gold-gradient: linear-gradient(135deg, #fcd34d 0%, #d97706 100%);
+            --gold-dark: #78350f;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-stroke: rgba(217, 119, 6, 0.15);
+            --text-main: #451a03;
+            --text-muted: #92400e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .phone-wrapper {
+            width: 100%;
+            max-width: 440px;
+            padding: 24px;
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .header-app {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .header-app .tag {
+            background: rgba(217, 119, 6, 0.12);
+            color: var(--gold-dark);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+        }
+
+        .header-app h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .header-app p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-stroke);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 16px 32px -4px rgba(120, 53, 15, 0.06);
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .main-input {
+            width: 100%;
+            border: 2px solid rgba(217, 119, 6, 0.1);
+            background: rgba(254, 243, 199, 0.4);
+            padding: 20px;
+            padding-right: 50px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+
+        .main-input:focus {
+            border-color: #d97706;
+            background: #ffffff;
+            box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.15);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 700;
+            display: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -4px rgba(217, 119, 6, 0.4);
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 10px -2px rgba(217, 119, 6, 0.3);
+        }
+
+        .results-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            display: none;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid rgba(217, 119, 6, 0.1);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(120, 53, 15, 0.02);
+            animation: cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards slideIn;
+            opacity: 0;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .formula-badge {
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            color: var(--gold-dark);
+            padding: 14px;
+            border-radius: 14px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-align: center;
+        }
+
+        .final-card {
+            background: var(--text-main);
+            border-radius: 24px;
+            padding: 26px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 20px 30px -8px rgba(69, 26, 3, 0.3);
+        }
+
+        .final-card h2 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .final-math {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            word-wrap: break-word;
+        }
+
+        .final-math span {
+            color: #fbbf24;
+        }
+
+        .chips-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .chips-container::-webkit-scrollbar { display: none; }
+
+        .chip {
+            background: #ffffff;
+            border: 1px solid rgba(217, 119, 6, 0.15);
+            padding: 8px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:active {
+            background: var(--gold-light);
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+    
+    <div class="header-app">
+        <span class="tag">AI Calculus Assistant</span>
+        <h1>Gold Integral</h1>
+        <p>Integrales directas resueltas paso a paso</p>
+    </div>
+
+    <div class="glass-card">
+        <label>Ingresa los términos a integrar</label>
+        <div class="input-wrapper">
+            <input type="text" id="calcInput" class="main-input" placeholder="Ej: 3x^2 - 5sin(x) + 4" autocomplete="off" oninput="toggleClearBtn()">
+            <button class="clear-btn" id="clearBtn" onclick="limpiarInput()">×</button>
+        </div>
+        
+        <button class="btn-submit" onclick="procesarIntegral()">
+            <span>Calcular Integral</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+
+        <div class="chips-container">
+            <div class="chip" onclick="insertarEjemplo('3x^2 - 4x + 5')">3x² - 4x + 5</div>
+            <div class="chip" onclick="insertarEjemplo('2cos(x) + 3x^-1')">2cos(x) + 3x⁻¹</div>
+            <div class="chip" onclick="insertarEjemplo('4sin(x) - 2')">4sin(x) - 2</div>
+        </div>
+    </div>
+
+    <div id="resultsWrapper" class="results-wrapper">
+        <div id="stepsArea"></div>
+
+        <div class="final-card">
+            <h2>Resultado de la Integral</h2>
+            <div class="final-math" id="finalMathText"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleClearBtn() {
+    const input = document.getElementById('calcInput');
+    const btn = document.getElementById('clearBtn');
+    btn.style.display = input.value.length > 0 ? 'block' : 'none';
+}
+
+function limpiarInput() {
+    const input = document.getElementById('calcInput');
+    input.value = '';
+    toggleClearBtn();
+    document.getElementById('resultsWrapper').style.display = 'none';
+    input.focus();
+}
+
+function insertarEjemplo(txt) {
+    const input = document.getElementById('calcInput');
+    input.value = txt;
+    toggleClearBtn();
+    procesarIntegral();
+}
+
+function procesarIntegral() {
+    const input = document.getElementById('calcInput').value.replace(/\s+/g, '');
+    const wrapper = document.getElementById('resultsWrapper');
+    const stepsArea = document.getElementById('stepsArea');
+    const finalMathText = document.getElementById('finalMathText');
+
+    if (!input) return;
+
+    stepsArea.innerHTML = "";
+    let finalArray = [];
+    
+    // Separar términos respetando los signos + y -
+    const terminos = input.match(/[+-]?[^+-]+/g);
+
+    terminos.forEach((term, idx) => {
+        let title = `Término ${idx + 1} • ∫ ${term} dx`;
+        let desc = "";
+        let formula = "";
+        let res = "";
+
+        // 1. CASO: SENO sin(x)
+        if (term.includes("sin(x)")) {
+            let c = parseCoef(term.split("sin(x)")[0]);
+            let nc = c * -1; // Integral de sin(x) es -cos(x)
+            desc = `Identificamos una función trigonométrica Seno. Su integral directa nos da un Coseno negativo: ∫ sin(x) dx = -cos(x). Multiplicamos por su coeficiente actual (${c}).`;
+            formula = `∫ [${c}sin(x)] dx = ${nc}cos(x)`;
+            res = nc > 0 ? `+${nc}cos(x)` : `${nc}cos(x)`;
+            appendStep(title, desc, formula);
+        }
+        // 2. CASO: COSENO cos(x)
+        else if (term.includes("cos(x)")) {
+            let c = parseCoef(term.split("cos(x)")[0]);
+            desc = `Identificamos una función trigonométrica Coseno. Su integral directa es el Seno positivo: ∫ cos(x) dx = sin(x). Mantenemos el coeficiente (${c}).`;
+            formula = `∫ [${c}cos(x)] dx = ${c}sin(x)`;
+            res = c > 0 ? `+${c}sin(x)` : `${c}sin(x)`;
+            appendStep(title, desc, formula);
+        }
+        // 3. CASO: ALGEBRAICAS Y CONSTANTES
+        else {
+            let c = 0, e = 0;
+            if (term.includes('x')) {
+                if (term.includes('^')) {
+                    let p = term.split('x^');
+                    c = parseCoef(p[0]); 
+                    e = parseFloat(p[1]);
+                } else {
+                    let p = term.split('x');
+                    c = parseCoef(p[0]); 
+                    e = 1;
+                }
+            } else {
+                c = parseFloat(term); 
+                e = 0;
+            }
+
+            // Sub-caso A: Constante pura (sin variable x)
+            if (!term.includes('x')) {
+                desc = `Este término es una constante numérica. Para integrarla de forma directa, simplemente le añadimos la variable de integración x.`;
+                formula = `∫ [${c}] dx = ${c}x`;
+                res = c > 0 ? `+${c}x` : `${c}x`;
+                appendStep(title, desc, formula);
+            } 
+            // Sub-caso B: Logaritmo Natural (Exponente -1 o x^-1)
+            else if (e === -1) {
+                desc = `El exponente es -1 (representa a ${c}/x). Al aplicar la regla de la potencia nos daría una división por cero, por lo tanto, su solución directa es el Logaritmo Natural del valor absoluto.`;
+                formula = `∫ [${c}x^-1] dx = ${c}ln|x|`;
+                res = c > 0 ? `+${c}ln|x|` : `${c}ln|x|`;
+                appendStep(title, desc, formula);
+            }
+            // Sub-caso C: Regla General de la Potencia (n + 1)
+            else {
+                let nuevoExponente = e + 1;
+                let nuevoCoeficiente = c / nuevoExponente;
+                
+                // Formatear la fracción si no es un entero limpio
+                let coefString = Number.isInteger(nuevoCoeficiente) ? nuevoCoeficiente.toString() : `(${c}/${nuevoExponente})`;
+                if (nuevoCoeficiente === 1) coefString = "";
+                if (nuevoCoeficiente === -1) coefString = "-";
+
+                desc = `Aplicamos la regla general de la potencia para integrales: sumamos 1 al exponente actual (${e} + 1 = ${nuevoExponente}) y dividimos el término completo entre este nuevo número.`;
+                formula = `∫ [${c}x^${e}] dx = [${c}x^(${e}+1)] / (${e}+1) = ${coefString}x^${nuevoExponente}`;
+                
+                if (nuevoCoeficiente > 0) {
+                    res = nuevoExponente === 1 ? `+${coefString}x` : `+${coefString}x^${nuevoExponente}`;
+                } else {
+                    res = nuevoExponente === 1 ? `${coefString}x` : `${coefString}x^${nuevoExponente}`;
+                }
+                appendStep(title, desc, formula);
+            }
+        }
+        if (res) finalArray.push(res);
+    });
+
+    // Construcción y limpieza del string matemático final
+    let finalStr = finalArray.join(" ").replace(/\+ /g, "+").replace(/- /g, "-");
+    if(finalStr.startsWith("+")) finalStr = finalStr.substring(1);
+    
+    finalStr = finalStr.replace(/\+/g, " + ").replace(/-/g, " - ");
+    if(finalStr.startsWith(" - ")) finalStr = "-" + finalStr.substring(3);
+
+    // Añadir siempre la constante de integración + C
+    finalMathText.innerHTML = `<span>F(x) =</span> ${finalStr || "0"} <span>+ C</span>`;
+    wrapper.style.display = 'flex';
+}
+
+function parseCoef(r) {
+    if (r === "" || r === "+") return 1;
+    if (r === "-") return -1;
+    return parseFloat(r);
+}
+
+function appendStep(t, d, f) {
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `<h3>${t}</h3><p>${d}</p><div class="formula-badge">${f}</div>`;
+    document.getElementById('stepsArea').appendChild(card);
+}
+</script>
+
+</body>
+</html>
